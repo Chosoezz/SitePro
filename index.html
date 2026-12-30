@@ -1,6 +1,45 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
+  <script>
+function ativarAnalytics() {
+    if (window.analyticsAtivo) return;
+    window.analyticsAtivo = true;
+
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function() {
+        dataLayer.push(arguments);
+    };
+
+    gtag('js', new Date());
+    gtag('config', 'G-J5DS5DMYY6', {
+        allow_google_signals: false,
+        allow_ad_personalization_signals: false
+    });
+
+    const tag = document.createElement('script');
+    tag.async = true;
+    tag.src = 'https://www.googletagmanager.com/gtag/js?id=G-J5DS5DMYY6';
+    document.head.appendChild(tag);
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+    if (localStorage.getItem('analyticsConsent') === 'sim') {
+        ativarAnalytics();
+    } else if (!localStorage.getItem('analyticsConsent')) {
+        const aceitar = confirm(
+            'Este site utiliza cookies de análise de visitas do Google Analytics. Você aceita?'
+        );
+
+        localStorage.setItem(
+            'analyticsConsent', aceitar ? 'sim' : 'nao'
+        );
+
+        if (aceitar) ativarAnalytics();
+    }
+});
+  </script>
+  </script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>SitePro | Serviços elétricos</title>
